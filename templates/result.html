@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Summarizer - Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Text Summarizer</h1>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="new-file-btn" onclick="window.location.href='/'">
+                    Upload New File
+                </button>
+            </div>
+        </header>
+
+        <main class="results-container">
+            <div class="results-header">
+                <h2>Summary Results</h2>
+                <button class="download-btn" id="download-btn">
+                    Download Summary
+                </button>
+            </div>
+
+            <div class="text-comparison">
+                <div class="text-panel">
+                    <h3>Original Text</h3>
+                    <div class="text-content" id="original-text"></div>
+                </div>
+                <div class="text-panel">
+                    <h3>Summarized Text</h3>
+                    <div class="text-content" id="summarized-text"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Get data from sessionStorage
+        const data = JSON.parse(sessionStorage.getItem('summaryData'));
+        if (data) {
+            document.getElementById('original-text').textContent = data.original_text;
+            document.getElementById('summarized-text').textContent = data.summarized_text;
+            
+            // Set up download button
+            document.getElementById('download-btn').addEventListener('click', () => {
+                window.location.href = `/download/${data.summary_filename}`;
+            });
+        } else {
+            // If no data, redirect to home
+            window.location.href = '/';
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>
+
+
