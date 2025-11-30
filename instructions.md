@@ -22,7 +22,7 @@ a .txt file.
 Flask (Python)
 HTML 5
 CSS3
-Groq API (API_Key: YOUR_API_KEY_HERE)
+Groq API (API Key required - see setup instructions)
 
 ## Project Structure
 
@@ -172,12 +172,15 @@ touch .env
 GROQ_API_KEY=YOUR_API_KEY_HERE
 ```
 
+Replace `YOUR_API_KEY_HERE` with your actual Groq API key. You can get a free API key from [Groq's website](https://console.groq.com/).
+
 **Important Notes:**
 - Make sure the `.env` file is in the root directory (same level as `app.py`)
 - Do NOT include quotes around the API key value
 - Do NOT add any spaces around the `=` sign
-- The file should contain exactly: `GROQ_API_KEY=YOUR_API_KEY_HERE`
+- The file should contain exactly: `GROQ_API_KEY=your_actual_api_key_here`
 - After creating/editing the `.env` file, restart the Flask application
+- **Never commit the `.env` file to git** - it's already in `.gitignore`
 
 ### Step 5: Run the Application
 
@@ -295,9 +298,9 @@ After uploading a file:
   ```
 - **Solution 2:** Check the file contents. Open `.env` and ensure it contains exactly:
   ```
-  GROQ_API_KEY=YOUR_API_KEY_HERE
+  GROQ_API_KEY=your_actual_api_key_here
   ```
-  (No quotes, no spaces around the = sign)
+  (No quotes, no spaces around the = sign, replace with your actual API key)
 - **Solution 3:** If the file doesn't exist, create it using one of the methods in Step 4
 - **Solution 4:** After creating or editing `.env`, restart the Flask application (stop with Ctrl+C and run `python app.py` again)
 - **Solution 5:** Make sure you're running the app from the project root directory
